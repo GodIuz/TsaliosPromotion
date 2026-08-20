@@ -1,0 +1,31 @@
+<div class="public-container">
+  <h1 class="page-title">Βρες τη νέα σου Μοτοσυκλέτα</h1>
+
+  <div *ngIf="isLoading" class="loading">
+    Φόρτωση αγγελιών...
+  </div>
+
+  <div class="ads-grid" *ngIf="!isLoading">
+    
+    @for (moto of motorcycleAds; track moto.id) {
+      <div class="ad-card">
+        
+        <div class="ad-image">
+          <img [src]="getPrimaryImageUrl(moto.images)" alt="{{ moto.title }}">
+        </div>
+        
+        <div class="ad-content">
+          <h3 class="ad-title">{{ moto.title }}</h3>
+          <p class="ad-price">{{ moto.price }} €</p>
+          <a class="view-btn" [routerLink]="['/motos', createSlug(moto.id, moto.title)]">Δες το όχημα</a>
+        </div>
+        
+      </div>
+    }
+
+    @empty {
+      <p class="no-ads">Δεν βρέθηκαν διαθέσιμες μοτοσυκλέτες αυτή τη στιγμή.</p>
+    }
+
+  </div>
+</div>

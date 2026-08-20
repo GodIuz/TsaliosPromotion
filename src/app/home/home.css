@@ -1,0 +1,303 @@
+/* Βασικό Layout & Background Effect */
+.hero-section {
+  position: relative;
+  background-color: #f8fafc; /* Πολύ απαλό γκρι αντί για σκληρό λευκό */
+  padding: 5rem 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+/* Ένα απαλό πορτοκαλί/μπλε glow στο background */
+.hero-bg-glow {
+  position: absolute;
+  top: -10%;
+  left: -5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 107, 0, 0.05) 0%, rgba(255,255,255,0) 70%);
+  z-index: 0;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5rem;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 600px;
+}
+
+/* Badge με παλλόμενη τελεία */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: white;
+  color: #0f172a;
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border: 1px solid #f1f5f9;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #ff6b00;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.7);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 107, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); }
+}
+
+/* Τίτλος & Text Gradient */
+.hero-title {
+  font-size: 3.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+  letter-spacing: -1px;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #ff6b00 0%, #ff9855 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+/* Μοντέρνα Features (Badges) */
+.hero-features-badges {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-features-badges li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  border: 1px solid #e2e8f0;
+}
+
+/* Premium Κουμπιά */
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #ff6b00, #e65000);
+  color: white;
+  box-shadow: 0 10px 20px rgba(255, 107, 0, 0.2);
+}
+
+.btn-gradient:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 25px rgba(255, 107, 0, 0.3);
+}
+
+.btn-dark {
+  background-color: #0f172a;
+  color: white;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15);
+}
+
+.btn-dark:hover {
+  transform: translateY(-3px);
+  background-color: #1e293b;
+}
+
+.btn-outline {
+  background-color: white;
+  color: #0f172a;
+  border: 2px solid #e2e8f0;
+}
+
+.btn-outline:hover {
+  border-color: #0f172a;
+  transform: translateY(-3px);
+}
+
+/* Extra Link */
+.hero-extra-link {
+  margin-top: 1.8rem;
+  font-size: 0.95rem;
+  color: #64748b;
+}
+
+.text-link {
+  color: #0f172a;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 5px;
+}
+
+.text-link .arrow {
+  transition: transform 0.3s ease;
+}
+
+.text-link:hover .arrow {
+  transform: translateX(5px);
+  color: #ff6b00;
+}
+
+/* Δεξιά Πλευρά - Εικόνα & Glassmorphism */
+.hero-image-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.image-frame {
+  position: relative;
+  border-radius: 24px;
+  padding: 10px;
+  background: white;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+/* Glassmorphism Καρτέλες */
+.glass-card {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card-icon-wrap {
+  background: #f8fafc;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 1.5rem;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-text strong {
+  color: #0f172a;
+  font-size: 1.1rem;
+}
+
+.card-text span {
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.top-card {
+  top: 30px;
+  right: -40px;
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.bottom-card {
+  bottom: 40px;
+  left: -40px;
+  animation: float-fast 4s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float-fast {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 992px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-features-badges {
+    justify-content: center;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .top-card { right: 10px; top: -20px; animation: none; }
+  .bottom-card { left: 10px; bottom: -20px; animation: none; }
+}
+
+@media (max-width: 576px) {
+  .hero-title { font-size: 2.5rem; }
+  .btn { width: 100%; justify-content: center; }
+}

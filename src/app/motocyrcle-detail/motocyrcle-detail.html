@@ -1,0 +1,78 @@
+<!-- Κατάσταση Φόρτωσης (Απαραίτητο για να μη βλέπεις λευκή οθόνη στην αρχή) -->
+<div class="container" *ngIf="isLoading" style="text-align: center; padding: 50px; font-size: 1.2rem;">
+  Φόρτωση αγγελίας...
+</div>
+
+<!-- Η Κάρτα της Αγγελίας -->
+<div class="container detail-card" *ngIf="!isLoading && moto">
+  
+  <div class="detail-header">
+    <h1 class="title">{{ moto.title }}</h1>
+    <div class="price-tag">{{ moto.price | number }} €</div>
+  </div>
+
+  <!-- Image Slider -->
+  <div class="slider-container" *ngIf="moto.images && moto.images.length > 0">
+    <div class="main-image-wrapper">
+      <div class="image-counter" *ngIf="moto.images.length > 1">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="camera-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" /><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" /></svg>
+        {{ currentImageIndex + 1 }} / {{ moto.images.length }}
+      </div>
+      
+      <button class="slider-btn left-btn" *ngIf="moto.images.length > 1" (click)="prevImage()">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+      </button>
+      
+      <img class="main-image" [src]="getImageUrl(moto.images[currentImageIndex])" alt="{{ moto.title }}" (click)="openLightbox()">
+      <div class="zoom-hint" (click)="openLightbox()">🔍 Κάνε κλικ για μεγέθυνση</div>
+      
+      <button class="slider-btn right-btn" *ngIf="moto.images.length > 1" (click)="nextImage()">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+      </button>
+    </div>
+    
+    <div class="thumbnails-container" *ngIf="moto.images.length > 1">
+      <div *ngFor="let img of moto.images; let i = index" 
+           class="thumbnail-wrapper" 
+           [class.active-thumb]="i === currentImageIndex"
+           (click)="setMainImage(i)">
+        <img [src]="getImageUrl(img)" class="thumbnail" alt="thumbnail">
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" *ngIf="isLightboxOpen">
+    <button class="close-lightbox" (click)="closeLightbox()">✖</button>
+    
+    <button class="lightbox-btn left-btn" *ngIf="moto.images.length > 1" (click)="prevImage()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+    </button>
+    
+    <img class="lightbox-image" [src]="getImageUrl(moto.images[currentImageIndex])" alt="Fullscreen Image">
+    
+    <button class="lightbox-btn right-btn" *ngIf="moto.images.length > 1" (click)="nextImage()">
+       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+    </button>
+    
+    <div class="lightbox-counter">{{ currentImageIndex + 1 }} / {{ moto.images.length }}</div>
+  </div>
+
+  <!-- Αν δεν έχει εικόνες -->
+  <div class="slider-container" *ngIf="!moto.images || moto.images.length === 0">
+    <div class="main-image-wrapper">
+      <img class="main-image" src="assets/placeholder-moto.jpg" alt="No Photo">
+    </div>
+  </div>
+
+  <!-- Περιγραφή -->
+  <div class="description-box">
+    <h3>Περιγραφή</h3>
+    <p style="white-space: pre-line;">{{ moto.description }}</p>
+  </div>
+</div>
+
+<!-- Σφάλμα (Δεν βρέθηκε) -->
+<div class="container" *ngIf="!isLoading && !moto">
+  <h1 style="text-align: center; color: #ef4444; padding: 40px;">Η αγγελία δεν βρέθηκε ή έχει διαγραφεί.</h1>
+</div>
